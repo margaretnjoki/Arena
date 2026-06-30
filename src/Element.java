@@ -7,7 +7,7 @@ public enum Element {
     private final String emoji;
     private final int basePower;
 
-  private   Element(String emoji, int basePower) {
+  private Element(String emoji, int basePower) {
         this.emoji = emoji;
         this.basePower = basePower;
     }
@@ -19,4 +19,34 @@ public enum Element {
       return this.basePower;
     }
 
+    public boolean beats(Element other){
+      switch (this){
+          case FIRE :
+              return other==GRASS;
+          case WATER:
+              return other==FIRE;
+          case GRASS:
+              return other==WATER;
+          case ELECTRIC:
+              return other==WATER;
+          default:
+              return false;
+      }
+
+    }
+
+    public static void battle(Element a, Element b){
+        System.out.println(a.getEmoji() + " " + a.name() + "vs" + b.getEmoji() + " " + b.name());
+        if (a.beats(b)){
+            System.out.println(a.name() + "Wins!");
+        } else if (b.beats(a)) {
+            System.out.println(b.name() + "Wins");
+
+        }else{
+            System.out.println("draw/no advantage");
+        }
+        battle(Element.FIRE, Element.GRASS);
+        battle(Element.WATER, Element.ELECTRIC);
+        battle(Element.FIRE, Element.FIRE);
+    }
 }
